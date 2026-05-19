@@ -1,0 +1,64 @@
+{
+  "entities": {
+    "Class": {
+      "title": "Class",
+      "description": "A school class (e.g., 9A, 9B).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" }
+      },
+      "required": ["name"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "A student in a class.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "classId": { "type": "string" },
+        "bookStrikes": { "type": "integer", "description": "Number of times the student did not bring the book." }
+      },
+      "required": ["name", "classId", "bookStrikes"]
+    },
+    "HomeworkRecord": {
+      "title": "Homework Record",
+      "description": "Record of homework status for a student on a specific date.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "status": { "type": "string", "enum": ["feito", "nao_feito", "feriado"] }
+      },
+      "required": ["studentId", "date", "status"]
+    },
+    "BookRecord": {
+      "title": "Book Record",
+      "description": "Record of book status for a student on a specific date.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "status": { "type": "string", "enum": ["trouxe", "nao_trouxe"] }
+      },
+      "required": ["studentId", "date", "status"]
+    }
+  },
+  "firestore": {
+    "/classes/{classId}": {
+      "schema": "Class",
+      "description": "Top-level classes."
+    },
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "All students."
+    },
+    "/homeworkRecords/{recordId}": {
+      "schema": "HomeworkRecord",
+      "description": "Homework tracking records."
+    },
+    "/bookRecords/{recordId}": {
+      "schema": "BookRecord",
+      "description": "Book tracking records."
+    }
+  }
+}

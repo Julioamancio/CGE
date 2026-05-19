@@ -1,0 +1,6 @@
+{
+  "name": "Diário de Classe Digital - 9° ao 2°",
+  "description": "Sistema de controle de dever de casa e livros para turmas de 9° ano e ensino médio, com alertas de coordenação e acompanhamento de feriados.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
